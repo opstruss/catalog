@@ -1,0 +1,104 @@
+# opstruss state migrate moves the state of a stack from the local backend
+# to a bucket of a storage that speaks S3, here SeaweedFS in Docker, and
+# back: the records and kv keys move as they are, a second checkout finds
+# the state moved, and the backend left behind keeps tombstones.
+#
+# The container has a fixed name, so a run that failed leaves it for the
+# next one to take down first.
+
+env HOME=$WORK/home
+env S3_KEY=catalog-test-key
+env S3_SECRET=catalog-test-secret
+symlink catalog -> $CATALOG
+
+exec docker rm -f catalog-test-s3-migrate
+exec docker run -d --name catalog-test-s3-migrate -p 127.0.0.1:18334:8333 chrislusf/seaweedfs:4.50 server -s3
+exec sh -c 'for i in $(seq 60); do AWS_ACCESS_KEY_ID=$S3_KEY AWS_SECRET_ACCESS_KEY=$S3_SECRET aws s3api create-bucket --bucket state --region us-east-1 --endpoint-url http://127.0.0.1:18334 > /dev/null 2>&1 && exit 0; sleep 1; done; exit 1'
+
+# from the local backend to the bucket
+cd one
+exec opstruss up --yes
+exec opstruss remember
+cp ../bucket.yaml opstruss.yaml
+! exec opstruss plan
+stderr 'move it there with opstruss state migrate --stack default$'
+exec opstruss state migrate --yes
+stdout '^stack default: moved a record and a kv key to s3://state/platform/\?endpoint=127.0.0.1:18334 through \.\./catalog/plugins/s3; the local backend keeps a tombstone of each$'
+exec opstruss plan
+stdout '^default/web: unchanged$'
+exec opstruss state pull _kv/last
+stdout '"value": "hello"'
+
+# a second checkout finds the state moved, and copies nothing
+cd ../two
+cp ../bucket.yaml opstruss.yaml
+exec opstruss state migrate --yes
+stdout '^stack default: the state is in s3://state/platform/\?endpoint=127.0.0.1:18334 through \.\./catalog/plugins/s3 already; this checkout keeps it there now$'
+exec opstruss plan
+stdout '^default/web: unchanged$'
+
+# and back to the local backend of the first checkout, whose files keep
+# the secrets that the bucket reads until the state moved
+cd ../one
+cp ../local.yaml opstruss.yaml
+exec opstruss state migrate --yes
+stdout '^stack default: moved a record and a kv key to the local backend; s3://state/platform/\?endpoint=127.0.0.1:18334 through \.\./catalog/plugins/s3 keeps a tombstone of each$'
+exec opstruss plan
+stdout '^default/web: unchanged$'
+cd ../two
+! exec opstruss plan
+stderr 'the state of stack default moved to file://'
+
+exec docker rm -f catalog-test-s3-migrate
+
+-- one/opstruss.yaml --
+opstruss: "1.1"
+name: shop
+units:
+  web:
+    run: echo web ran
+tasks:
+  remember:
+    steps:
+      - kv: {key: last, value: hello}
+-- two/opstruss.yaml --
+opstruss: "1.1"
+name: shop
+units:
+  web:
+    run: echo web ran
+-- local.yaml --
+opstruss: "1.1"
+name: shop
+secrets:
+  key: {env: S3_KEY}
+  secret: {env: S3_SECRET}
+units:
+  web:
+    run: echo web ran
+tasks:
+  remember:
+    steps:
+      - kv: {key: last, value: hello}
+-- bucket.yaml --
+opstruss: "1.1"
+name: shop
+secrets:
+  key: {env: S3_KEY}
+  secret: {env: S3_SECRET}
+backend:
+  uses: ../catalog/plugins/s3
+  with:
+    bucket: state
+    prefix: platform/
+    region: us-east-1
+    endpoint: http://127.0.0.1:18334
+    access_key_id: ${{ secrets.key }}
+    secret_access_key: ${{ secrets.secret }}
+units:
+  web:
+    run: echo web ran
+tasks:
+  remember:
+    steps:
+      - kv: {key: last, value: hello}
