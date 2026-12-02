@@ -27,7 +27,7 @@ export DOCKER_CONFIG
 TESTS := $(wildcard tests/*/*.txtar)
 DOCKER := $(shell docker info >/dev/null 2>&1 && echo yes)
 ifneq ($(DOCKER),yes)
-SKIPPED := $(filter-out tests/compose/inputs.txtar tests/compose/config.txtar tests/compose/nocompose.txtar,$(filter tests/compose/%,$(TESTS))) tests/s3/backend.txtar tests/s3/moto.txtar
+SKIPPED := $(filter-out tests/compose/inputs.txtar tests/compose/config.txtar tests/compose/nocompose.txtar,$(filter tests/compose/%,$(TESTS))) tests/s3/backend.txtar tests/s3/migrate.txtar tests/s3/moto.txtar
 endif
 
 # The tests of s3 need plugin backends, from level 1.1 of opstruss: an
