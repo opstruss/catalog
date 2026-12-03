@@ -30,9 +30,9 @@ ifneq ($(DOCKER),yes)
 SKIPPED := $(filter-out tests/compose/inputs.txtar tests/compose/config.txtar tests/compose/nocompose.txtar,$(filter tests/compose/%,$(TESTS))) tests/s3/backend.txtar tests/s3/migrate.txtar tests/s3/moto.txtar
 endif
 
-# The tests of s3 need plugin backends, from level 1.1 of opstruss: an
-# older one, as the release that mise.toml pins until then, leaves them
-# out. The level is what init writes in a new opstruss.yaml.
+# The tests of s3 need plugin backends, from level 1.1 of opstruss, so an
+# older one leaves them out. The level is what init writes in a new
+# opstruss.yaml.
 LEVEL := $(shell dir=$$(mktemp -d) && cd "$$dir" && "$(OPSTRUSS)" init --name level >/dev/null 2>&1; sed -n 's/^opstruss: "\(.*\)"$$/\1/p' "$$dir/opstruss.yaml"; rm -rf "$$dir")
 ifeq ($(LEVEL),1.0)
 SKIPPED += $(filter tests/s3/%,$(TESTS))
