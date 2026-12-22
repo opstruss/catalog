@@ -95,6 +95,11 @@ The outputs of the module, by name. Sensitive outputs stay sensitive.
 | `status` | `tofu state list` |
 | `exec` | the program of `opstruss exec`, with tofu set up for the unit |
 
+The OpsTruss plan marks each resource from an `import` block with
+`(import)`. When only the state changes, the plan shows an update,
+such as `update terraform_data.existing (import)`. The summary omits the
+import ID, but `tofu plan` can print it in the log.
+
 ## Credentials and variables
 
 A module and its providers read variables of their own, such as
