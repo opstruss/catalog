@@ -31,6 +31,29 @@ exec jq -c . output.json result.json
 stdout '^{"name":"one"}$'
 stdout '^{"changed":true,"sensitive":\[\]}$'
 
+# Importing a resource that matches the module still changes its state.
+cp import.tf infra/import.tf
+exec $OPSTRUSS_PLUGIN_DIR/terraform.sh plan
+exec jq -c .changes plan.json
+stdout '^\[{"resource":"terraform_data.existing \(import\)","action":"update"}\]$'
+! grep 'import-target' plan.json
+cp plan.json approved.json
+exec sed 's/import-target/another-target/' import.tf
+cp stdout infra/import.tf
+exec $OPSTRUSS_PLUGIN_DIR/terraform.sh plan
+exec jq -e --slurp '.[0].digest != .[1].digest' approved.json plan.json
+exec sh -c 'OPSTRUSS_DIGEST=$(jq -r .digest plan.json) exec "$OPSTRUSS_PLUGIN_DIR/terraform.sh" up'
+exec jq -e .changed result.json
+exec $OPSTRUSS_PLUGIN_DIR/terraform.sh plan
+exec jq -e '.changes == []' plan.json
+
+-- import.tf --
+resource "terraform_data" "existing" {}
+
+import {
+  to = terraform_data.existing
+  id = "import-target"
+}
 -- inputs.json --
 {"dir": "infra", "vars": {"name": "one"}}
 -- infra/main.tf --

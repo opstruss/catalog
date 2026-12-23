@@ -143,8 +143,10 @@ alone() {
 inspect() {
 	terraform -chdir="$dir" show -json -no-color "$planfile" >"$tmp/plan.json"
 	jq -cS '{
-		resources: [.resource_changes[]? | select(.change.actions != ["no-op"] and .change.actions != ["read"])
-			| {address, actions: .change.actions, after: .change.after, unknown: .change.after_unknown}],
+		resources: [.resource_changes[]?
+			| select(.change.actions != ["read"] and (.change.actions != ["no-op"] or .change.importing))
+			| {address, actions: .change.actions, after: .change.after, unknown: .change.after_unknown}
+			  + (if .change.importing then {importing: .change.importing} else {} end)],
 		outputs: [.output_changes // {} | to_entries[] | select(.value.actions != ["no-op"])
 			| {name: .key, actions: .value.actions, after: .value.after}]
 	}' "$tmp/plan.json" >"$tmp/changes.json"
@@ -173,7 +175,10 @@ cmd_plan() {
 			elif length > 1 then "replace"
 			else "update" end;
 		{
-			changes: ([.resources[] | {resource: .address, action: (.actions | action)}]
+			changes: ([.resources[] | {
+				resource: (if .importing then .address + " (import)" else .address end),
+				action: (.actions | action)
+			}]
 				+ [.outputs[] | {resource: ("output." + .name), action: (.actions | action)}]),
 			outputs: [.outputs[].name],
 			digest: $digest,
