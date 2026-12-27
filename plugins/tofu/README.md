@@ -12,6 +12,8 @@ Needs `tofu`, OpenTofu 1.6 or later, and `jq` 1.6 or later in `PATH`.
 
 ```yaml
 opstruss: "0.2"
+name: platform
+
 uses:
   ops: github.com/opstruss/catalog@v0.2
 
@@ -145,6 +147,8 @@ again:
 
 ```yaml
 opstruss: "0.2"
+name: platform
+
 secrets:
   aws_key: {from_env: AWS_ACCESS_KEY_ID}
   aws_secret: {from_env: AWS_SECRET_ACCESS_KEY}

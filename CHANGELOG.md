@@ -9,7 +9,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). A r
 ### Upgrade notes
 
 - `brew`, `compose`, `mise`, `s3`, `terraform`, `tofu`, and `vault` need OpsTruss 0.2, and so does the component `packages`, which uses `brew`. OpsTruss 0.2 refuses these packages of `v0.1`, so move both together: upgrade OpsTruss, and write `github.com/opstruss/catalog@v0.2` in `uses:` for `@v0.1`. `opstruss uses update` stays on `v0.1`.
-- A project that calls a task of a package, as `uses: vault.read` in a secret or `uses: compose.config` in a step, or that reads a secret with `from_env:`, writes `opstruss: "0.2"` in that file. The Upgrade notes of OpsTruss 0.2 say what else changes in a project.
+- A project or a component that calls a task of a package, as `uses: vault.read` in a secret or `uses: compose.config` in a step, or that reads a secret with `from_env:`, writes `opstruss: "0.2"` in its `opstruss.yaml`, which the files of its `include:` follow. The Upgrade notes of OpsTruss 0.2 say what else changes in a project.
 - Each unit that uses a package of the catalog runs once more after the move, also one of a package that asks for nothing new, since the hash of a package covers all its files, such as its README. The inputs, the outputs, and what a unit makes stay as they are.
 
 ### Changed
