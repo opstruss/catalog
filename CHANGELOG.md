@@ -6,6 +6,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). A r
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-27
+
 ### Upgrade notes
 
 - The catalog continues at 0.x with OpsTruss: write `github.com/opstruss/catalog@v0.1` in `uses:` for `@v1`, which stays at `v1.0.0` for OpsTruss 1.0.0. `v0.1` moves only to fixes and additions; a release that changes what a package takes or does is the next minor version, which a project names itself.
