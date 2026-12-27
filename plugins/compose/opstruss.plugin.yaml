@@ -1,8 +1,8 @@
 name: compose
 description: Docker Compose projects
-opstruss: "0.1"
+opstruss: "0.2"
 requires: [docker, jq]
-env: ['*']
+pass: ['*']
 inputs:
   files:
     type: array

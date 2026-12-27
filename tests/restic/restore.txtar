@@ -30,7 +30,7 @@ uses:
       repository: ./repo
       password: ${{ secrets.pw }}
 secrets:
-  pw: {env: RESTIC_PW}
+  pw: {from_env: RESTIC_PW}
 units:
   repo:
     uses: nas

@@ -19,7 +19,7 @@ too; `microdnf`, as in minimal images, is not `dnf`.
 
 ```yaml
 uses:
-  ops: github.com/opstruss/catalog@v0.1
+  ops: github.com/opstruss/catalog@v0.2
 
 units:
   tools:
@@ -33,7 +33,7 @@ Without `sudo: true` on the unit, `validate` stops with what asks for it.
 OpsTruss asks for the password of sudo once a run, when the first program
 that needs it starts, unless sudo needs none; a run without a terminal,
 as in CI, needs sudo without a password for `opstruss __sudo`. See
-[Run as root](https://opstruss.github.io/v0.1/guides/run-as-root).
+[Run as root](https://opstruss.github.io/v0.2/guides/run-as-root).
 
 For packages that have other names in brew or apt, the component
 [`packages`](../../components/packages) picks the package manager of the

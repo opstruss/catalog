@@ -1,8 +1,8 @@
 name: vault
 description: Secrets from the key/value secrets engine of Vault
-opstruss: "0.1"
+opstruss: "0.2"
 requires: [vault, jq]
-env: ['VAULT_*']
+pass: ['VAULT_*']
 tasks:
   read:
     description: Read a secret, or one field of it, from a key/value secrets engine

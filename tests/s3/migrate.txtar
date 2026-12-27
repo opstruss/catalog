@@ -72,8 +72,8 @@ units:
 opstruss: "0.2"
 name: shop
 secrets:
-  key: {env: S3_KEY}
-  secret: {env: S3_SECRET}
+  key: {from_env: S3_KEY}
+  secret: {from_env: S3_SECRET}
 units:
   web:
     run: echo web ran
@@ -86,8 +86,8 @@ tasks:
 opstruss: "0.2"
 name: shop
 secrets:
-  key: {env: S3_KEY}
-  secret: {env: S3_SECRET}
+  key: {from_env: S3_KEY}
+  secret: {from_env: S3_SECRET}
 backend:
   uses: ../catalog/plugins/s3
   with:

@@ -12,7 +12,7 @@ Needs `restic` 0.17.1 or later and `jq` 1.6 or later in `PATH`.
 
 ```yaml
 uses:
-  ops: github.com/opstruss/catalog@v0.1
+  ops: github.com/opstruss/catalog@v0.2
   nas:
     source: ops.restic
     with:
@@ -20,7 +20,7 @@ uses:
       password: ${{ secrets.restic }}
 
 secrets:
-  restic: {env: RESTIC_PASSWORD}
+  restic: {from_env: RESTIC_PASSWORD}
 
 units:
   backups:

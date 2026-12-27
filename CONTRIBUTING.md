@@ -16,7 +16,7 @@ Start with the smallest kind that does the work:
 | Without a script | tasks run a program as argv, with `${{ inputs.<name> }}` in its items; an output reads its stdout | below |
 | A script | `run: [./<name>.sh, <task>]`, a POSIX sh script that loads `lib/opstruss.sh` | [`examples/file`](examples/file), [`plugins/compose`](plugins/compose) |
 | A script with an exact plan | its plan gives a digest of what `up` would apply, and `up` checks it | [`examples/file`](examples/file), [`plugins/tofu`](plugins/tofu) |
-| A backend | `backend: {run: [./<name>.sh]}`, a script that serves the [backend protocol](https://opstruss.github.io/v0.1/reference/backend-protocol) on its stdin and stdout | [`plugins/s3`](plugins/s3) |
+| A backend | `backend: {run: [./<name>.sh]}`, a script that serves the [backend protocol](https://opstruss.github.io/v0.2/reference/backend-protocol) on its stdin and stdout | [`plugins/s3`](plugins/s3) |
 | Compiled | a Go program that the plugin ships through `bin:`, once a script is not enough | none yet |
 
 A plugin without a script:
@@ -241,7 +241,7 @@ line where `CHANGELOG.md` does.
 The scripts of `tofu` and `terraform` differ only where the tools do, as
 in their versions: a change to one is checked in the other.
 
-A release of `v0.1` may need more than the one before it, since what it
+A release of `v0.2` may need more than the one before it, since what it
 needs stops a project with what to upgrade before anything runs:
 
 - a later OpsTruss, for a key or a behavior that it brings: the package
@@ -255,9 +255,9 @@ needs stops a project with what to upgrade before anything runs:
 
 Each one goes under `### Upgrade notes`, first in its release.
 
-What a unit does stays on `v0.1`. A change after which an update would run
+What a unit does stays on `v0.2`. A change after which an update would run
 something else, without failing first, waits for the next minor version,
-`v0.2`, and its Upgrade notes:
+`v0.3`, and its Upgrade notes:
 
 - removing or renaming a package, a task, an input, or an output;
 - another type or default of an input, a value that it no longer takes,
@@ -267,7 +267,7 @@ something else, without failing first, waits for the next minor version,
   unit or the state of a tofu unit, which would start a second one beside
   it, or plan to make it again.
 
-What `v0.2` replaces keeps working on `v0.1`: the README says what replaces
+What `v0.3` replaces keeps working on `v0.2`: the README says what replaces
 it, and the plan of a unit that uses it warns on stderr.
 
 A package that moves to another directory keeps its name, which is its
@@ -295,4 +295,4 @@ workflow publishes it as a pre-release, with that section after an
 opening that says what it is, and moves the tag of its series to it only
 before the first release of the series. A tag `<name>-vX.Y.Z` only names
 the release assets of a compiled plugin. A branch never takes the name of
-a tag: one that keeps `v0.1` after `v0.2` is `release/v0.1`.
+a tag: one that keeps `v0.2` after `v0.3` is `release/v0.2`.
