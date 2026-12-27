@@ -11,8 +11,11 @@ Needs `restic` 0.17.1 or later and `jq` 1.6 or later in `PATH`.
 ## Use
 
 ```yaml
+opstruss: "0.2"
+name: platform
+
 uses:
-  ops: github.com/opstruss/catalog@v0.1
+  ops: github.com/opstruss/catalog@v0.2
   nas:
     source: ops.restic
     with:
@@ -20,7 +23,7 @@ uses:
       password: ${{ secrets.restic }}
 
 secrets:
-  restic: {env: RESTIC_PASSWORD}
+  restic: {from_env: RESTIC_PASSWORD}
 
 units:
   backups:
@@ -31,12 +34,14 @@ tasks:
     on: {schedule: "0 2 * * *"}
     steps:
       - id: push
-        nas.backup:
+        uses: nas.backup
+        with:
           paths: [/var/backups/app.dump]
           tags: [nightly]
-      - nas.forget:
+      - uses: nas.forget
+        with:
           keep: {daily: 7, weekly: 4, monthly: 6}
-      - nas.check: {}
+      - uses: nas.check
 ```
 
 The inputs of the plugin, in `with:` of its declaration, reach the unit
@@ -166,7 +171,8 @@ restic writes the paths of the snapshot as they were, from the root:
 A backend reads its credentials from variables, as `AWS_ACCESS_KEY_ID` and
 `AWS_SECRET_ACCESS_KEY` for S3, or `B2_ACCOUNT_ID` and `B2_ACCOUNT_KEY` for
 B2. `credentials` gives them to restic alone, and to each call its own,
-so one step with `for_each` reaches repositories on different backends:
+so one step with `for_each` reaches repositories on different backends, in
+a project with `opstruss: "0.2"`, as above:
 
 ```yaml
 secrets:
@@ -177,7 +183,8 @@ tasks:
       - for_each:
           s3: s3:s3.amazonaws.com/acme-backup
           b2: b2:acme-backup:app
-        nas.backup:
+        uses: nas.backup
+        with:
           repository: ${{ each.value }}
           password: ${{ secrets.backup[each.key].password }}
           credentials: ${{ secrets.backup[each.key].credentials }}

@@ -11,7 +11,7 @@ Needs `mise` 2025.11 or later and `jq` 1.6 or later in `PATH`.
 
 ```yaml
 uses:
-  ops: github.com/opstruss/catalog@v0.1
+  ops: github.com/opstruss/catalog@v0.2
 
 units:
   tools:

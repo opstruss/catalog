@@ -1,8 +1,8 @@
 name: terraform
 description: Terraform modules
-opstruss: "0.1"
+opstruss: "0.2"
 requires: [terraform, jq]
-env: ['*']
+pass: ['*']
 state: tool
 inputs:
   dir:

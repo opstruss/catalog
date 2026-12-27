@@ -46,11 +46,12 @@ stdout '^default/infra \| Destroy complete! Resources: 1 destroyed.$'
 ! exists .opstruss/state/default/infra/tool
 
 -- opstruss.yaml --
+opstruss: "0.2"
 name: app
 inputs:
   name: {type: string, default: one}
 secrets:
-  token: {env: TOKEN}
+  token: {from_env: TOKEN}
 outputs:
   name: ${{ units.infra.outputs.name }}
   token: ${{ units.infra.outputs.token }}

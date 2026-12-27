@@ -46,6 +46,7 @@ exec opstruss status
 stdout '^default/repo: absent$'
 
 -- opstruss.yaml --
+opstruss: "0.2"
 name: app
 uses:
   ops: ./catalog
@@ -55,7 +56,7 @@ uses:
       repository: ./repo
       password: ${{ secrets.pw }}
 secrets:
-  pw: {env: RESTIC_PW}
+  pw: {from_env: RESTIC_PW}
 outputs:
   id: ${{ units.repo.outputs.id }}
 units:

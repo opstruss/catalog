@@ -18,7 +18,7 @@ Needs `docker` with Docker Compose 2.23 or later, the command
 
 ```yaml
 uses:
-  ops: github.com/opstruss/catalog@v0.1
+  ops: github.com/opstruss/catalog@v0.2
 
 units:
   web:
@@ -32,7 +32,7 @@ units:
 Values of other units reach the Compose files through `env:` of the unit,
 as variables that Compose interpolates, such as `image: ${IMAGE}`. The
 plugin can also be declared alone, as
-`compose: github.com/opstruss/catalog/compose@v0.1`, for units that
+`compose: github.com/opstruss/catalog/compose@v0.2`, for units that
 use it as `compose`.
 
 ## Inputs
@@ -104,13 +104,17 @@ A step calls `config` through a name of the plugin in `uses:`, with the
 files as a unit gives them:
 
 ```yaml
+opstruss: "0.2"
+name: platform
+
 uses:
-  ops: github.com/opstruss/catalog@v0.1
+  ops: github.com/opstruss/catalog@v0.2
   compose: ops.compose
 tasks:
   check:
     steps:
-      - compose.config: {files: [./compose.yaml]}
+      - uses: compose.config
+        with: {files: [./compose.yaml]}
 ```
 
 Compose then names the project after the directory. For the files and the
@@ -148,7 +152,7 @@ does:
 
 ```yaml
 uses:
-  ops: github.com/opstruss/catalog@v0.1
+  ops: github.com/opstruss/catalog@v0.2
   compose:
     source: ops.compose
     pass: [DOCKER_CONTEXT, TAG]

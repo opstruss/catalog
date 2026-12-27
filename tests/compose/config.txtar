@@ -12,6 +12,7 @@ exec opstruss check
 stdout 'image: busybox:1.37$'
 
 -- opstruss.yaml --
+opstruss: "0.2"
 name: app
 uses:
   ops: ./catalog
@@ -21,7 +22,8 @@ uses:
 tasks:
   check:
     steps:
-      - compose.config: {files: [./compose.yaml]}
+      - uses: compose.config
+        with: {files: [./compose.yaml]}
 -- compose.yaml --
 services:
   app:

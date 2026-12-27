@@ -5,18 +5,18 @@ speaks S3 with conditional writes and conditional deletes, so a team and
 CI share the records and the locks of a stack. The plugin is a backend:
 `backend:` uses it, not a unit.
 
-Needs OpsTruss 0.1 or later, `aws` 2.32.33 or later, the first with both
+Needs OpsTruss 0.2 or later, `aws` 2.32.33 or later, the first with both
 `--if-match` for `put-object` and `delete-object` and `--case-conflict`
 for `s3 cp`, and `jq` 1.6 or later in `PATH`.
 
 ## Use
 
 ```yaml
-opstruss: "0.1"
+opstruss: "0.2"
 name: platform
 
 uses:
-  ops: github.com/opstruss/catalog@v0.1
+  ops: github.com/opstruss/catalog@v0.2
 
 backend:
   uses: ops.s3
@@ -35,13 +35,13 @@ Another checkout of the project needs no `init`: its first command finds
 the state there.
 
 In CI, give the credentials through secrets rather than `pass:`, as they
-change each session:
+change each session; `from_env:` needs `opstruss: "0.2"`, as above:
 
 ```yaml
 secrets:
-  key: {env: AWS_ACCESS_KEY_ID}
-  secret: {env: AWS_SECRET_ACCESS_KEY}
-  session: {env: AWS_SESSION_TOKEN}
+  key: {from_env: AWS_ACCESS_KEY_ID}
+  secret: {from_env: AWS_SECRET_ACCESS_KEY}
+  session: {from_env: AWS_SESSION_TOKEN}
 
 backend:
   uses: ops.s3

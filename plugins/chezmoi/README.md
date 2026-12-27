@@ -15,7 +15,7 @@ name:
 
 ```yaml
 uses:
-  ops: github.com/opstruss/catalog@v0.1
+  ops: github.com/opstruss/catalog@v0.2
 
 units:
   packages:

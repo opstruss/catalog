@@ -1,8 +1,8 @@
 name: mise
 description: The tools of mise configurations
-opstruss: "0.1"
+opstruss: "0.2"
 requires: [mise, jq]
-env: ['MISE_*']
+pass: ['MISE_*']
 inputs:
   dir:
     type: string

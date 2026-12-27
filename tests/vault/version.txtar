@@ -18,13 +18,15 @@ fi
 echo "unexpected: vault $*" >&2
 exit 1
 -- opstruss.yaml --
+opstruss: "0.2"
 name: app
 uses:
   ops: ./catalog
   vault: ops.vault
 secrets:
   password:
-    vault.read: {path: secret/app/db, field: password}
+    uses: vault.read
+    with: {path: secret/app/db, field: password}
 units:
   app:
     run: echo "$PASSWORD"

@@ -10,19 +10,24 @@ Needs `vault`, Vault 1.10 or later, and `jq` 1.6 or later in `PATH`.
 ## Use
 
 ```yaml
+opstruss: "0.2"
+name: platform
+
 uses:
-  ops: github.com/opstruss/catalog@v0.1
+  ops: github.com/opstruss/catalog@v0.2
   vault:
     source: ops.vault
     pass: [VAULT_ADDR, VAULT_TOKEN]
 
 secrets:
   db_password:
-    vault.read:
+    uses: vault.read
+    with:
       path: secret/app/db
       field: password
   db:                              # the whole secret, as an object
-    vault.read:
+    uses: vault.read
+    with:
       path: secret/app/db
 
 units:

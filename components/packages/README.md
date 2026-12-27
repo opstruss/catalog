@@ -10,7 +10,7 @@ their kin with [dnf](../../plugins/dnf). What each plugin promises holds:
 
 ```yaml
 uses:
-  ops: github.com/opstruss/catalog@v0.1
+  ops: github.com/opstruss/catalog@v0.2
 
 units:
   tools:

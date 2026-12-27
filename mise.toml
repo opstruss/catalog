@@ -12,4 +12,5 @@ uv = "0.13.7"
 vault = "2.2.1"
 "pipx:ansible-core" = "2.22.0"
 "go:github.com/rogpeppe/go-internal/cmd/testscript" = "1.16.0"
-"github:opstruss/opstruss" = "0.1.0"
+# The tests run opstruss at a commit of its main branch until 0.2.0.
+"go:github.com/opstruss/opstruss" = "58af6473f47804b2c24db1c4b7e853017915d1b6"
