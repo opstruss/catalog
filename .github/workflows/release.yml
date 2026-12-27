@@ -108,11 +108,21 @@ jobs:
             fi
           } > "$RUNNER_TEMP/notes.md"
       # A release candidate is a pre-release, which GitHub never marks as
-      # the latest release.
+      # the latest release. A release says so itself, since GitHub goes by
+      # date and version: v1.0 is withdrawn and sorts after every v0
+      # version, and a fix to an older release comes later than the newest.
       - name: Publish the release
         run: |
           case "$GITHUB_REF_NAME" in
           *-*) set -- --prerelease ;;
+          *)
+            newest=$(git tag --list 'v*.*.*' --sort=-v:refname | awk '!/-/ && !/^v1\.0\./ && !found { print; found = 1 }')
+            if [ "$GITHUB_REF_NAME" = "$newest" ]; then
+              set -- --latest
+            else
+              set -- --latest=false
+            fi
+            ;;
           esac
           gh release create "$GITHUB_REF_NAME" --verify-tag --title "$GITHUB_REF_NAME" --notes-file "$RUNNER_TEMP/notes.md" "$@"
         env:
