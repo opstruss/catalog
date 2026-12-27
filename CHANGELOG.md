@@ -2,13 +2,19 @@
 
 Every change to the catalog that a project using its plugins or components can notice is written down here, newest first.
 
-The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). A release tag `vX.Y.Z` covers the whole catalog and `vX` moves to the latest release of each major version; a release candidate `vX.Y.Z-rc.N` is a pre-release of `[Unreleased]`, which `vX` names only before the first release of its major version; a tag `<name>-vX.Y.Z` only names the release assets of a compiled plugin. A release that needs a later OpsTruss or a later version of a tool says so first, under Upgrade notes.
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). A release tag `vX.Y.Z` covers the whole catalog, and `v0.Y` moves to the latest release of each minor version, which may change what a package takes and does; a release candidate `vX.Y.Z-rc.N` is a pre-release of `[Unreleased]`, which `v0.Y` names only before the first release of its minor version; a tag `<name>-vX.Y.Z` only names the release assets of a compiled plugin. A release that needs a later OpsTruss or a later version of a tool says so first, under Upgrade notes.
 
 ## [Unreleased]
 
+### Upgrade notes
+
+- The catalog continues at 0.x with OpsTruss: write `github.com/opstruss/catalog@v0.1` in `uses:` for `@v1`, which stays at `v1.0.0` for OpsTruss 1.0.0. `v0.1` moves only to fixes and additions; a release that changes what a package takes or does is the next minor version, which a project names itself.
+- It needs OpsTruss 0.1 or later. OpsTruss 1.0.0 takes the level `0.1` of these packages for an older one, so it does not say that it is too old.
+- Each unit that uses a package of the catalog runs once more after the move, since the manifest of every package changed and with it the hash of the package.
+
 ### Added
 
-- [s3](plugins/s3): a backend that keeps the state of OpsTruss 1.1 in a bucket of Amazon S3, or of a storage that speaks S3 with conditional writes and deletes, so a team and CI share the records and locks of a stack, and a plan reads a stack with one `aws`; needs `aws` 2.32.33 and `jq` 1.6.
+- [s3](plugins/s3): a backend that keeps the state of OpsTruss in a bucket of Amazon S3, or of a storage that speaks S3 with conditional writes and deletes, so a team and CI share the records and locks of a stack, and a plan reads a stack with one `aws`; needs `aws` 2.32.33 and `jq` 1.6.
 
 ### Fixed
 

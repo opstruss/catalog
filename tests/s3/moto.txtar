@@ -33,7 +33,7 @@ stdout '^default/web: will run: new$'
 exec docker rm -f catalog-test-moto
 
 -- one/opstruss.yaml --
-opstruss: "1.1"
+opstruss: "0.1"
 name: shop
 secrets:
   key: {env: S3_KEY}
@@ -52,7 +52,7 @@ units:
     run: echo web ran
     destroy: echo web gone
 -- two/opstruss.yaml --
-opstruss: "1.1"
+opstruss: "0.1"
 name: shop
 secrets:
   key: {env: S3_KEY}

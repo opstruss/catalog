@@ -1,6 +1,6 @@
 name: apt
 description: Debian and Ubuntu packages, through apt-get
-opstruss: "1.0"
+opstruss: "0.1"
 requires: [apt-get, dpkg-query, jq]
 inputs:
   packages:

@@ -1,6 +1,6 @@
 name: ansible
 description: Ansible playbooks
-opstruss: "1.0"
+opstruss: "0.1"
 requires: [ansible-playbook, ansible-config, jq]
 inputs:
   playbook:

@@ -1,6 +1,6 @@
 name: tofu
 description: OpenTofu modules
-opstruss: "1.0"
+opstruss: "0.1"
 requires: [tofu, jq]
 env: ['*']
 state: tool

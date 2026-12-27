@@ -9,7 +9,7 @@ env PATH=$WORK/bin:/usr/bin:/bin
 stderr 'backend ./catalog/plugins/s3 requires aws, which is not in PATH'
 
 -- opstruss.yaml --
-opstruss: "1.1"
+opstruss: "0.1"
 name: shop
 backend:
   uses: ./catalog/plugins/s3

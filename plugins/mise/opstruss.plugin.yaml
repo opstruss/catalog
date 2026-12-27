@@ -1,6 +1,6 @@
 name: mise
 description: The tools of mise configurations
-opstruss: "1.0"
+opstruss: "0.1"
 requires: [mise, jq]
 env: ['MISE_*']
 inputs:

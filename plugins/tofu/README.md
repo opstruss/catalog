@@ -12,7 +12,7 @@ Needs `tofu`, OpenTofu 1.6 or later, and `jq` 1.6 or later in `PATH`.
 
 ```yaml
 uses:
-  ops: github.com/opstruss/catalog@v1
+  ops: github.com/opstruss/catalog@v0.1
 
 secrets:
   cloudflare: {env: CLOUDFLARE_API_TOKEN}
@@ -29,7 +29,7 @@ units:
 
 Other units read the outputs of the module as
 `${{ units.dns.outputs.<name> }}`. The plugin can also be declared
-alone, as `tofu: github.com/opstruss/catalog/tofu@v1`, for units
+alone, as `tofu: github.com/opstruss/catalog/tofu@v0.1`, for units
 that use it as `tofu`.
 
 ## Inputs
@@ -112,7 +112,7 @@ shell, with `set -a; . ./.env; set +a`:
 
 ```yaml
 uses:
-  ops: github.com/opstruss/catalog@v1
+  ops: github.com/opstruss/catalog@v0.1
   tofu:
     source: ops.tofu
     pass: [AWS_PROFILE, AWS_REGION, CLOUDFLARE_*, TF_VAR_*]
@@ -148,7 +148,7 @@ secrets:
   aws_secret: {env: AWS_SECRET_ACCESS_KEY}
   aws_session: {env: AWS_SESSION_TOKEN}
 uses:
-  ops: github.com/opstruss/catalog@v1
+  ops: github.com/opstruss/catalog@v0.1
   tofu:
     source: ops.tofu
     pass: [AWS_REGION]

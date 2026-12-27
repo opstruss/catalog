@@ -1,6 +1,6 @@
 name: chezmoi
 description: Dotfiles that chezmoi applies from a repository
-opstruss: "1.0"
+opstruss: "0.1"
 requires: [chezmoi, git, jq]
 inputs:
   repo:
