@@ -10,7 +10,40 @@ permissions:
   contents: read
 
 jobs:
+  # A squash merge puts the tree that its pull request tested on main, so
+  # the other jobs are skipped there. They run for any other push: a tree
+  # that no green run had, as when main moved on in between; a new
+  # mise.toml, as only a run of main gives its cache to every pull request;
+  # and when this job fails.
+  tested:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
+      pull-requests: read
+    outputs:
+      same: ${{ steps.tree.outputs.same }}
+    steps:
+      - id: tree
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          head=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/pulls" --jq '.[0].head.sha // empty')
+          [ -n "$head" ] || exit 0
+          tree() { gh api "repos/$GITHUB_REPOSITORY/git/commits/$1" --jq .tree.sha; }
+          merged=$(tree "$GITHUB_SHA")
+          tested=$(tree "$head")
+          [ "$merged" = "$tested" ] || exit 0
+          passed=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?event=pull_request&head_sha=$head&status=success" --jq .total_count)
+          [ "$passed" -gt 0 ] || exit 0
+          files=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --paginate --jq '.files[].filename')
+          if grep -qx 'mise\.toml' <<< "$files"; then exit 0; fi
+          echo "same=true" >> "$GITHUB_OUTPUT"
+
   lint:
+    needs: tested
+    if: ${{ !cancelled() && needs.tested.outputs.same != 'true' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -20,6 +53,8 @@ jobs:
       - run: make lint
 
   test:
+    needs: tested
+    if: ${{ !cancelled() && needs.tested.outputs.same != 'true' }}
     strategy:
       fail-fast: false
       matrix:
