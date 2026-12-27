@@ -1,6 +1,6 @@
 name: vault
 description: Secrets from the key/value secrets engine of Vault
-opstruss: "1.0"
+opstruss: "0.1"
 requires: [vault, jq]
 env: ['VAULT_*']
 tasks:

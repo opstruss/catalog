@@ -10,7 +10,7 @@ env PATH=$WORK/bin:$PATH
 stderr 'the backend stopped: it exited with 1: s3 needs aws 2.32.33 or later, which has --if-match for put-object and delete-object and --case-conflict for s3 cp; this is 2.32.32$'
 
 -- opstruss.yaml --
-opstruss: "1.1"
+opstruss: "0.1"
 name: shop
 backend:
   uses: ./catalog/plugins/s3

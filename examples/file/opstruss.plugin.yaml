@@ -1,6 +1,6 @@
 name: file
 description: A text file, as the example of a plugin
-opstruss: "1.0"
+opstruss: "0.1"
 requires: [jq]
 inputs:
   path:

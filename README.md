@@ -18,7 +18,7 @@ Official plugins and components for
 | [ansible](plugins/ansible) | Ansible playbooks | `ansible-playbook` and `ansible-config` of ansible-core 2.16, `jq` 1.6 |
 | [mise](plugins/mise) | The tools of mise configurations | `mise` 2025.11, `jq` 1.6 |
 | [chezmoi](plugins/chezmoi) | Dotfiles that chezmoi applies from a repository | `chezmoi` 2.40, `git`, `jq` 1.6 |
-| [s3](plugins/s3) | none: a backend that keeps the state in S3 or a storage that speaks it, for OpsTruss 1.1 | `aws` 2.32.33, `jq` 1.6 |
+| [s3](plugins/s3) | none: a backend that keeps the state in S3 or a storage that speaks it | `aws` 2.32.33, `jq` 1.6 |
 
 ## Components
 
@@ -33,7 +33,7 @@ its packages through that declaration:
 
 ```yaml
 uses:
-  ops: github.com/opstruss/catalog@v1
+  ops: github.com/opstruss/catalog@v0.1
   tofu: ops.tofu          # an alias, which follows the pin of ops
 units:
   web:
@@ -46,7 +46,7 @@ A package can also be declared alone, by its name:
 
 ```yaml
 uses:
-  <name>: github.com/opstruss/catalog/<name>@v1
+  <name>: github.com/opstruss/catalog/<name>@v0.1
 ```
 
 OpsTruss pins the ref to a commit and a hash in `opstruss.lock`, and
@@ -60,27 +60,33 @@ uses:
 
 ## Versions
 
-`v1` is the major version of this catalog, not of OpsTruss. Each release
-has a tag `v1.Y.Z`, which never moves, and `v1` moves to the latest of
-them. A release candidate, as `v1.0.0-rc.1`, is a pre-release whose new
-packages, inputs, and outputs may still change; until `v1.0.0`, `v1`
-names the latest one. `opstruss.lock` keeps the commit that a project got until
-`opstruss uses update` moves it; a ref such as `@v1.2.0` names one
-release, which an update does not move.
+`v0.1` is a minor version of this catalog, not of OpsTruss. Each release
+has a tag `v0.1.Z`, which never moves, and `v0.1` moves to the latest of
+them. A release candidate, as `v0.2.0-rc.1`, is a pre-release whose new
+packages, inputs, and outputs may still change; until `v0.2.0`, `v0.2`
+names the latest one. `opstruss.lock` keeps the commit that a project
+got until `opstruss uses update` moves it; a ref such as `@v0.1.2` names
+one release, which an update does not move.
 
-A release of `v1` adds packages, tasks, inputs, and outputs, and fixes
-them. It may need a later OpsTruss, which `opstruss:` in the manifest of a
-package names, or a later version of a tool, which the README of the
-plugin names; its notes say so first, under Upgrade notes. On an older
-OpsTruss, `opstruss uses update` stops with the version that it needs
-and keeps the pins, and with an older tool the plugin stops with the
-version that it needs.
+A release of `v0.1` fixes packages, and may add packages, tasks, inputs,
+and outputs. It may need a later OpsTruss, which `opstruss:` in the
+manifest of a package names, or a later version of a tool, which the
+README of the plugin names; its notes say so first, under Upgrade notes.
+On an older OpsTruss, `opstruss uses update` stops with the version that
+it needs and keeps the pins, and with an older tool the plugin stops
+with the version that it needs.
 
-What a unit does stays on `v1`: no release of it removes or renames a
+What a unit does stays on `v0.1`: no release of it removes or renames a
 package, a task, an input, or an output, changes the type, the default,
 or the meaning of an input, or changes what a unit makes, as the name of
-its Compose project or the place of its tofu state. Those come with `v2`,
-and what they replace keeps working until then.
+its Compose project or the place of its tofu state. Those come with the
+next minor version, `v0.2`, whose Upgrade notes in the
+[changelog](CHANGELOG.md) say what to change. An update never moves a
+project there: write `@v0.2` in `uses:` for it. There is no tag `v0`,
+which would move projects to such a change.
+
+`v1` stays at `v1.0.0`, for projects that still run OpsTruss 1.0.0, and
+gets no more releases.
 
 ## Layout
 
@@ -97,9 +103,9 @@ and what they replace keeps working until then.
 
 - A package is the directory of a plugin in `plugins/` or of a component
   in `components/`, used by its name: `ops.<name>`, or
-  `github.com/opstruss/catalog/<name>@v1`. A name is unique across both
-  and stays for all of `v1`; a directory may move in a minor release,
-  which runs the units of its package once again.
+  `github.com/opstruss/catalog/<name>@v0.1`. A name is unique across both
+  and stays for all of `v0.1`; a directory may move in any release, which
+  runs the units of its package once again.
 - A unit's digest
   hashes its package and the shared paths, so a change elsewhere in the
   catalog runs none of its units again, and a change in `lib/` runs all of

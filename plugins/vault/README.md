@@ -11,7 +11,7 @@ Needs `vault`, Vault 1.10 or later, and `jq` 1.6 or later in `PATH`.
 
 ```yaml
 uses:
-  ops: github.com/opstruss/catalog@v1
+  ops: github.com/opstruss/catalog@v0.1
   vault:
     source: ops.vault
     pass: [VAULT_ADDR, VAULT_TOKEN]

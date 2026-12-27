@@ -1,6 +1,6 @@
 name: s3
 description: The state of OpsTruss in a bucket of Amazon S3, or of a storage that speaks S3 with conditional writes
-opstruss: "1.1"
+opstruss: "0.1"
 requires: [aws, jq]
 env: [AWS_PROFILE, AWS_REGION]
 inputs:

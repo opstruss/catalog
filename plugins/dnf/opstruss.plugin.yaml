@@ -1,6 +1,6 @@
 name: dnf
 description: Fedora, RHEL, and other RPM packages, through dnf
-opstruss: "1.0"
+opstruss: "0.1"
 requires: [dnf, rpm, jq]
 inputs:
   packages:

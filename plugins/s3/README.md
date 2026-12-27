@@ -5,18 +5,18 @@ speaks S3 with conditional writes and conditional deletes, so a team and
 CI share the records and the locks of a stack. The plugin is a backend:
 `backend:` uses it, not a unit.
 
-Needs OpsTruss 1.1 or later, `aws` 2.32.33 or later, the first with both
+Needs OpsTruss 0.1 or later, `aws` 2.32.33 or later, the first with both
 `--if-match` for `put-object` and `delete-object` and `--case-conflict`
 for `s3 cp`, and `jq` 1.6 or later in `PATH`.
 
 ## Use
 
 ```yaml
-opstruss: "1.1"
+opstruss: "0.1"
 name: platform
 
 uses:
-  ops: github.com/opstruss/catalog@v1
+  ops: github.com/opstruss/catalog@v0.1
 
 backend:
   uses: ops.s3

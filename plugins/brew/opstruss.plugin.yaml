@@ -1,6 +1,6 @@
 name: brew
 description: Homebrew formulae and casks
-opstruss: "1.0"
+opstruss: "0.1"
 requires: [brew, jq]
 env: ['HOMEBREW_*']
 inputs:

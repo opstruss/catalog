@@ -1,5 +1,5 @@
 description: System packages, through the package manager of the machine
-opstruss: "1.0"
+opstruss: "0.1"
 inputs:
   packages:
     type: array

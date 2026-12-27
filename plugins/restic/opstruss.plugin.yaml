@@ -1,6 +1,6 @@
 name: restic
 description: restic repositories, and backups into them
-opstruss: "1.0"
+opstruss: "0.1"
 requires: [restic, jq]
 inputs:
   repository:
