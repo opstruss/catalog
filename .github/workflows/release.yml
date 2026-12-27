@@ -9,7 +9,7 @@ on:
 permissions:
   contents: read
 
-# Two releases at once would race to move the major tag.
+# Two releases at once would race to move the tag of their series.
 concurrency:
   group: release
   cancel-in-progress: false
@@ -23,8 +23,18 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
-          # The job pushes the major tag with the token of the workflow.
+          # The job pushes the tag of the series with the token of the workflow.
           persist-credentials: true
+      # The series has a tag that moves with its releases: v0.<minor>
+      # before 1.0.0, since a minor version may break a project then, and
+      # v<major> after. A tag v0 would bring such a change with an update.
+      - name: Name the series
+        run: |
+          case "$GITHUB_REF_NAME" in
+          v0.*) minor=${GITHUB_REF_NAME#v0.} && series=0.${minor%%.*} ;;
+          *) major=${GITHUB_REF_NAME%%.*} && series=${major#v} ;;
+          esac
+          echo "SERIES=$series" >> "$GITHUB_ENV"
       # The notes are the CHANGELOG.md section of this version, written
       # "## [1.2.3] - 2026-11-02" once [Unreleased] became the release, with
       # its links to packages pointing at this tag, then how to use it and a
@@ -36,7 +46,6 @@ jobs:
         run: |
           version="${GITHUB_REF_NAME#v}"
           final="${version%%-*}"
-          major="${final%%.*}"
           rc=0
           case "$version" in *-*) rc=1 ;; esac
           # Blank lines are kept only between others, so the section starts
@@ -58,7 +67,7 @@ jobs:
           previous=$(git -c versionsort.suffix=- tag --list 'v*.*.*' --sort=-v:refname |
             awk -v tag="$GITHUB_REF_NAME" -v rc="$rc" 'seen && (rc || !/-/) { print; exit } $0 == tag { seen = 1 }')
           fill() {
-            sed -e "s/@version@/$version/g" -e "s/@final@/$final/g" -e "s/@major@/$major/g"
+            sed -e "s/@version@/$version/g" -e "s/@final@/$final/g" -e "s/@series@/$SERIES/g"
           }
           {
             if [ "$rc" = 1 ]; then
@@ -79,7 +88,7 @@ jobs:
             ops: github.com/opstruss/catalog@v@version@
           ```
 
-          `opstruss.lock` pins the commit of this release candidate. [Versions](https://github.com/opstruss/catalog#versions) says what `@v@major@` names.
+          `opstruss.lock` pins the commit of this release candidate. [Versions](https://github.com/opstruss/catalog#versions) says what `@v@series@` names.
           EOF
             else
               fill <<'EOF'
@@ -88,10 +97,10 @@ jobs:
 
           ```yaml
           uses:
-            ops: github.com/opstruss/catalog@v@major@
+            ops: github.com/opstruss/catalog@v@series@
           ```
 
-          `@v@major@` names the latest @major@.x release, and `opstruss.lock` pins its commit until `opstruss uses update` moves it; `@v@version@` names this release only.
+          `@v@series@` names the latest @series@.x release, and `opstruss.lock` pins its commit until `opstruss uses update` moves it; `@v@version@` names this release only.
           EOF
             fi
             if [ -n "$previous" ]; then
@@ -108,31 +117,30 @@ jobs:
           gh release create "$GITHUB_REF_NAME" --verify-tag --title "$GITHUB_REF_NAME" --notes-file "$RUNNER_TEMP/notes.md" "$@"
         env:
           GH_TOKEN: ${{ github.token }}
-      # vX names the latest release of its major version, so a fix to an
-      # older release leaves it where it is. Before the first release of a
-      # major version, it names the latest release candidate, since the
-      # docs and opstruss init write @v1 then. git sorts a release
+      # The tag of the series names its latest release, so a fix to an
+      # older release leaves it where it is. Before the first release of the
+      # series, it names the latest release candidate. git sorts a release
       # candidate after its release, so the latest release is looked for
       # among the releases alone.
-      - name: Move the major tag
+      - name: Move the tag of the series
         run: |
-          major=${GITHUB_REF_NAME%%.*}
-          release=$(git tag --list "$major.*.*" --sort=-v:refname | awk '!/-/ && !found { print; found = 1 }')
+          moving=v$SERIES
+          release=$(git tag --list "$moving.*" --sort=-v:refname | awk '!/-/ && !found { print; found = 1 }')
           case "$GITHUB_REF_NAME" in
           *-*)
             if [ -n "$release" ]; then
-              echo "$major names the release $release, so it stays"
+              echo "$moving names the release $release, so it stays"
               exit 0
             fi
-            latest=$(git tag --list "$major.*.*-*" --sort=-v:refname | head -n 1)
+            latest=$(git tag --list "$moving.*-*" --sort=-v:refname | head -n 1)
             ;;
           *) latest=$release ;;
           esac
           if [ "$latest" != "$GITHUB_REF_NAME" ]; then
-            echo "$latest is later than $GITHUB_REF_NAME, so $major stays"
+            echo "$latest is later than $GITHUB_REF_NAME, so $moving stays"
             exit 0
           fi
           git -c user.name='github-actions[bot]' \
             -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
-            tag -f -a -m "$major" "$major" "$GITHUB_REF_NAME^{commit}"
-          git push -f origin "refs/tags/$major"
+            tag -f -a -m "$moving" "$moving" "$GITHUB_REF_NAME^{commit}"
+          git push -f origin "refs/tags/$moving"
