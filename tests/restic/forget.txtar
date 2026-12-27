@@ -21,9 +21,10 @@ stdout '^prune: prune step 2 \| removed=0$'
 
 cp typo.yaml opstruss.yaml
 ! exec opstruss validate
-stderr 'nas.forget.keep: unknown key dayly; did you mean daily\?$'
+stderr 'steps\[0\].with.keep: unknown key dayly; did you mean daily\?$'
 
 -- opstruss.yaml --
+opstruss: "0.2"
 name: app
 uses:
   ops: ./catalog
@@ -40,16 +41,19 @@ units:
 tasks:
   push:
     steps:
-      - nas.backup: {paths: [./data]}
+      - uses: nas.backup
+        with: {paths: [./data]}
   prune:
     steps:
       - id: forget
-        nas.forget: {keep: {last: 1}}
+        uses: nas.forget
+        with: {keep: {last: 1}}
       - run: echo "removed=$REMOVED"
         env:
           REMOVED: ${{ steps.forget.outputs.removed }}
-      - nas.check: {}
+      - uses: nas.check
 -- typo.yaml --
+opstruss: "0.2"
 name: app
 uses:
   ops: ./catalog
@@ -59,6 +63,7 @@ uses:
 tasks:
   prune:
     steps:
-      - nas.forget: {keep: {dayly: 7}}
+      - uses: nas.forget
+        with: {keep: {dayly: 7}}
 -- data/a --
 aaaa

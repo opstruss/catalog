@@ -39,6 +39,7 @@ env VAULT_TOKEN=
 stdout 'permission denied|missing client token'
 
 -- opstruss.yaml --
+opstruss: "0.2"
 name: app
 uses:
   ops: ./catalog
@@ -47,13 +48,17 @@ uses:
     pass: [VAULT_ADDR, VAULT_TOKEN]
 secrets:
   password:
-    vault.read: {path: secret/app/db, field: password}
+    uses: vault.read
+    with: {path: secret/app/db, field: password}
   db:
-    vault.read: {path: secret/app/db}
+    uses: vault.read
+    with: {path: secret/app/db}
   old:
-    vault.read: {path: secret/app/db, field: password, version: 1}
+    uses: vault.read
+    with: {path: secret/app/db, field: password, version: 1}
   legacy:
-    vault.read: {path: kv1/app/db, field: password}
+    uses: vault.read
+    with: {path: kv1/app/db, field: password}
 units:
   app:
     run: |
@@ -81,6 +86,7 @@ units:
     env:
       PASSWORD: ${{ secrets.password }}
 -- broken.yaml --
+opstruss: "0.2"
 name: app
 uses:
   ops: ./catalog
@@ -89,9 +95,11 @@ uses:
     pass: [VAULT_ADDR, VAULT_TOKEN]
 secrets:
   none:
-    vault.read: {path: secret/app/none}
+    uses: vault.read
+    with: {path: secret/app/none}
   typo:
-    vault.read: {path: secret/app/db, field: passwd}
+    uses: vault.read
+    with: {path: secret/app/db, field: passwd}
 units:
   none:
     run: echo "$NONE"

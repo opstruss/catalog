@@ -31,12 +31,14 @@ tasks:
     on: {schedule: "0 2 * * *"}
     steps:
       - id: push
-        nas.backup:
+        uses: nas.backup
+        with:
           paths: [/var/backups/app.dump]
           tags: [nightly]
-      - nas.forget:
+      - uses: nas.forget
+        with:
           keep: {daily: 7, weekly: 4, monthly: 6}
-      - nas.check: {}
+      - uses: nas.check
 ```
 
 The inputs of the plugin, in `with:` of its declaration, reach the unit
@@ -177,7 +179,8 @@ tasks:
       - for_each:
           s3: s3:s3.amazonaws.com/acme-backup
           b2: b2:acme-backup:app
-        nas.backup:
+        uses: nas.backup
+        with:
           repository: ${{ each.value }}
           password: ${{ secrets.backup[each.key].password }}
           credentials: ${{ secrets.backup[each.key].credentials }}

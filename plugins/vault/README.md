@@ -18,11 +18,13 @@ uses:
 
 secrets:
   db_password:
-    vault.read:
+    uses: vault.read
+    with:
       path: secret/app/db
       field: password
   db:                              # the whole secret, as an object
-    vault.read:
+    uses: vault.read
+    with:
       path: secret/app/db
 
 units:

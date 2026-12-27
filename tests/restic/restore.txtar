@@ -20,6 +20,7 @@ stdout '^all: all step 2 \| a: aaaa$'
 stdout '^all: all step 2 \| b: bbbb$'
 
 -- opstruss.yaml --
+opstruss: "0.2"
 name: app
 uses:
   ops: ./catalog
@@ -36,11 +37,13 @@ units:
 tasks:
   push:
     steps:
-      - nas.backup: {paths: [./data]}
+      - uses: nas.backup
+        with: {paths: [./data]}
   get:
     steps:
       - id: restore
-        nas.restore: {target: ./out, include: [a]}
+        uses: nas.restore
+        with: {target: ./out, include: [a]}
       - &show
         run: |
           echo "dir=$DIR"
@@ -50,7 +53,7 @@ tasks:
   all:
     steps:
       - id: restore
-        nas.restore: {}
+        uses: nas.restore
       - *show
 -- data/a --
 aaaa

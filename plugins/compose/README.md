@@ -110,7 +110,8 @@ uses:
 tasks:
   check:
     steps:
-      - compose.config: {files: [./compose.yaml]}
+      - uses: compose.config
+        with: {files: [./compose.yaml]}
 ```
 
 Compose then names the project after the directory. For the files and the

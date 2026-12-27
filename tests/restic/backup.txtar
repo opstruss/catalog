@@ -40,6 +40,7 @@ stdout '^partial: partial step 2 \| snapshot=[0-9a-f]{64}$'
 chmod 0644 data/b
 
 -- opstruss.yaml --
+opstruss: "0.2"
 name: app
 uses:
   ops: ./catalog
@@ -57,7 +58,8 @@ tasks:
   nightly:
     steps:
       - id: push
-        nas.backup:
+        uses: nas.backup
+        with:
           paths: [./data]
           tags: [nightly]
           exclude: ['*.skip']
@@ -69,7 +71,8 @@ tasks:
   partial:
     steps:
       - id: push
-        nas.backup: {paths: [./data]}
+        uses: nas.backup
+        with: {paths: [./data]}
         continue_on_error: true
       - run: echo "snapshot=$SNAPSHOT"
         env:
