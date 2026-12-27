@@ -10,6 +10,7 @@ Needs `vault`, Vault 1.10 or later, and `jq` 1.6 or later in `PATH`.
 ## Use
 
 ```yaml
+opstruss: "0.2"
 uses:
   ops: github.com/opstruss/catalog@v0.2
   vault:

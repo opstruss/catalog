@@ -49,6 +49,10 @@ uses:
   <name>: github.com/opstruss/catalog/<name>@v0.2
 ```
 
+A file that calls a task of a package, as `uses: compose.config` in a step
+or `uses: vault.read` in a secret, or that reads a secret with `from_env:`,
+starts with `opstruss: "0.2"`.
+
 OpsTruss pins the ref to a commit and a hash in `opstruss.lock`, and
 `opstruss uses update` moves the pin. To work on a package, use a local
 checkout of this repository by path instead:

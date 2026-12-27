@@ -104,6 +104,7 @@ A step calls `config` through a name of the plugin in `uses:`, with the
 files as a unit gives them:
 
 ```yaml
+opstruss: "0.2"
 uses:
   ops: github.com/opstruss/catalog@v0.2
   compose: ops.compose

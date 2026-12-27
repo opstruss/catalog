@@ -12,6 +12,7 @@ Needs `terraform`, Terraform 1.5 or later, and `jq` 1.6 or later in
 ## Use
 
 ```yaml
+opstruss: "0.2"
 uses:
   ops: github.com/opstruss/catalog@v0.2
 
@@ -144,6 +145,7 @@ through `secrets:` and `env:` instead, and a new value runs the unit
 again:
 
 ```yaml
+opstruss: "0.2"
 secrets:
   aws_key: {from_env: AWS_ACCESS_KEY_ID}
   aws_secret: {from_env: AWS_SECRET_ACCESS_KEY}

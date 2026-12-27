@@ -11,6 +11,7 @@ Needs `restic` 0.17.1 or later and `jq` 1.6 or later in `PATH`.
 ## Use
 
 ```yaml
+opstruss: "0.2"
 uses:
   ops: github.com/opstruss/catalog@v0.2
   nas:
@@ -168,7 +169,8 @@ restic writes the paths of the snapshot as they were, from the root:
 A backend reads its credentials from variables, as `AWS_ACCESS_KEY_ID` and
 `AWS_SECRET_ACCESS_KEY` for S3, or `B2_ACCOUNT_ID` and `B2_ACCOUNT_KEY` for
 B2. `credentials` gives them to restic alone, and to each call its own,
-so one step with `for_each` reaches repositories on different backends:
+so one step with `for_each` reaches repositories on different backends, in
+a file with `opstruss: "0.2"`, as above:
 
 ```yaml
 secrets:

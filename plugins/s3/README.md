@@ -35,7 +35,7 @@ Another checkout of the project needs no `init`: its first command finds
 the state there.
 
 In CI, give the credentials through secrets rather than `pass:`, as they
-change each session:
+change each session; `from_env:` needs `opstruss: "0.2"`, as above:
 
 ```yaml
 secrets:
